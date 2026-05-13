@@ -1,0 +1,28 @@
+<section class="api-wrapper-card" aria-live="polite">
+  <div *ngIf="loading" class="state-panel loading-panel">
+    <div class="spinner" aria-hidden="true"></div>
+    <h2>Loading users...</h2>
+    <p>Please wait while the local JSON data is being loaded.</p>
+  </div>
+
+  <div *ngIf="!loading && error" class="state-panel error-panel">
+    <div class="state-icon">!</div>
+    <h2>Something went wrong</h2>
+    <p>{{ error }}</p>
+    <button type="button" class="retry-button" (click)="onRetry()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && isEmpty" class="state-panel empty-panel">
+    <div class="state-icon">∅</div>
+    <h2>No Data Available</h2>
+    <p>The request succeeded, but the local JSON array is empty.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && hasData" class="success-panel">
+    <ng-content></ng-content>
+  </div>
+</section>
+
+<div *ngIf="showSnackbar" class="snackbar" [class.error]="snackbarType === 'error'">
+  <span>{{ snackbarMessage }}</span>
+</div>

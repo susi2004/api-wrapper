@@ -1,0 +1,139 @@
+.api-wrapper-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 0.1);
+}
+
+.api-wrapper-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  content: '';
+  background: linear-gradient(90deg, #2563eb, #14b8a6, #8b5cf6);
+}
+
+.state-panel,
+.success-panel {
+  padding: 32px;
+}
+
+.state-panel {
+  display: grid;
+  min-height: 300px;
+  place-items: center;
+  text-align: center;
+}
+
+.state-panel h2 {
+  margin: 20px 0 8px;
+  color: #0f172a;
+  font-size: 1.6rem;
+}
+
+.state-panel p {
+  max-width: 460px;
+  margin: 0;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.spinner {
+  width: 70px;
+  height: 70px;
+  border: 7px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.state-icon {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  border-radius: 22px;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.error-panel .state-icon {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.empty-panel .state-icon {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.retry-button {
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.34);
+}
+
+.snackbar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  min-width: min(360px, calc(100vw - 48px));
+  padding: 16px 18px;
+  border-radius: 16px;
+  color: #ecfdf5;
+  background: #059669;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.25);
+  animation: slideIn 220ms ease-out;
+}
+
+.snackbar.error {
+  color: #fff1f2;
+  background: #dc2626;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .state-panel,
+  .success-panel {
+    padding: 22px;
+  }
+
+  .snackbar {
+    right: 16px;
+    bottom: 16px;
+    min-width: calc(100vw - 32px);
+  }
+}
